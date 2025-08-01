@@ -1,15 +1,31 @@
-import { Editor } from "@tiptap/core";
+import { computePosition, flip, shift } from "@floating-ui/dom";
+import { type Editor, posToDOMRect } from "@tiptap/core";
 import { ReactRenderer } from "@tiptap/react";
 import { SuggestionOptions } from "@tiptap/suggestion";
-import tippy, { Instance } from "tippy.js";
 // helpers
 import { CORE_EXTENSIONS } from "@/constants/extension";
-import { getExtensionStorage } from "@/helpers/get-extension-storage";
 import { CommandListInstance } from "@/helpers/tippy";
 // types
 import { TMentionHandler } from "@/types";
 // local components
 import { MentionsListDropdown, MentionsListDropdownProps } from "./mentions-list-dropdown";
+
+const updatePosition = (editor: Editor, element: HTMLElement) => {
+  const virtualElement = {
+    getBoundingClientRect: () => posToDOMRect(editor.view, editor.state.selection.from, editor.state.selection.to),
+  };
+
+  computePosition(virtualElement, element, {
+    placement: "bottom-start",
+    strategy: "absolute",
+    middleware: [shift(), flip()],
+  }).then(({ x, y, strategy }) => {
+    element.style.width = "max-content";
+    element.style.position = strategy;
+    element.style.left = `${x}px`;
+    element.style.top = `${y}px`;
+  });
+};
 
 export const renderMentionsDropdown =
   (props: Pick<TMentionHandler, "searchCallback">): SuggestionOptions["render"] =>
@@ -17,10 +33,9 @@ export const renderMentionsDropdown =
   () => {
     const { searchCallback } = props;
     let component: ReactRenderer<CommandListInstance, MentionsListDropdownProps> | null = null;
-    let popup: Instance | null = null;
 
     return {
-      onStart: (props: { editor: Editor; clientRect: DOMRect }) => {
+      onStart: (props) => {
         if (!searchCallback) return;
         if (!props.clientRect) return;
         component = new ReactRenderer<CommandListInstance, MentionsListDropdownProps>(MentionsListDropdown, {
@@ -30,30 +45,20 @@ export const renderMentionsDropdown =
           },
           editor: props.editor,
         });
-        getExtensionStorage(props.editor, CORE_EXTENSIONS.UTILITY).activeDropbarExtensions.push(
-          CORE_EXTENSIONS.MENTION
-        );
-        // @ts-expect-error - Tippy types are incorrect
-        popup = tippy("body", {
-          getReferenceClientRect: props.clientRect,
-          appendTo: () =>
-            document.querySelector(".active-editor") ?? document.querySelector('[id^="editor-container"]'),
-          content: component.element,
-          showOnCreate: true,
-          interactive: true,
-          trigger: "manual",
-          placement: "bottom-start",
-        });
+        props.editor.storage.utility.activeDropbarExtensions.push(CORE_EXTENSIONS.MENTION);
+        const element = component.element as HTMLElement;
+        element.style.position = "absolute";
+        document.body.appendChild(element);
+        updatePosition(props.editor, element);
       },
-      onUpdate: (props: { editor: Editor; clientRect: DOMRect }) => {
+      onUpdate: (props) => {
         component?.updateProps(props);
-        popup?.[0]?.setProps({
-          getReferenceClientRect: props.clientRect,
-        });
+        if (!props.clientRect) return;
+        updatePosition(props.editor, component?.element as HTMLElement);
       },
-      onKeyDown: (props: { event: KeyboardEvent }) => {
+      onKeyDown: (props) => {
         if (props.event.key === "Escape") {
-          popup?.[0]?.hide();
+          component?.destroy();
           return true;
         }
 
@@ -61,19 +66,12 @@ export const renderMentionsDropdown =
 
         if (navigationKeys.includes(props.event.key)) {
           props.event?.stopPropagation();
-          if (component?.ref?.onKeyDown(props)) {
-            return true;
-          }
+          return component?.ref?.onKeyDown(props);
         }
-        return false;
+        return component?.ref?.onKeyDown(props);
       },
-      onExit: (props: { editor: Editor; event: KeyboardEvent }) => {
-        const utilityStorage = getExtensionStorage(props.editor, CORE_EXTENSIONS.UTILITY);
-        const index = utilityStorage.activeDropbarExtensions.indexOf(CORE_EXTENSIONS.MENTION);
-        if (index > -1) {
-          utilityStorage.activeDropbarExtensions.splice(index, 1);
-        }
-        popup?.[0]?.destroy();
+      onExit: () => {
+        component?.element.remove();
         component?.destroy();
       },
     };
