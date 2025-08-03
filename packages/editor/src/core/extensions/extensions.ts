@@ -38,7 +38,13 @@ import { CustomStarterKitExtension } from "./starter-kit";
 
 type TArguments = Pick<
   IEditorProps,
-  "disabledExtensions" | "flaggedExtensions" | "fileHandler" | "mentionHandler" | "placeholder" | "tabIndex"
+  | "disabledExtensions"
+  | "flaggedExtensions"
+  | "fileHandler"
+  | "mentionHandler"
+  | "placeholder"
+  | "tabIndex"
+  | "showEmojiSuggestion"
 > & {
   enableHistory: boolean;
   editable: boolean;
@@ -54,13 +60,16 @@ export const CoreEditorExtensions = (args: TArguments): Extensions => {
     placeholder,
     tabIndex,
     editable,
+    showEmojiSuggestion,
   } = args;
 
   const extensions = [
     CustomStarterKitExtension({
       enableHistory,
     }),
-    EmojiExtension,
+    EmojiExtension.configure({
+      showSuggestion: showEmojiSuggestion ?? true,
+    }),
     CustomQuoteExtension,
     CustomHorizontalRule,
     CustomKeymap,
