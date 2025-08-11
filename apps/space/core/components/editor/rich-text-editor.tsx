@@ -1,7 +1,12 @@
 import React, { forwardRef } from "react";
 // plane imports
-import { useEditorFlagging } from "ce/hooks/use-editor-flagging";
-import { EditorRefApi, IRichTextEditorProps, RichTextEditorWithRef, TFileHandler } from "@plane/editor";
+import {
+  EditorRefApi,
+  IRichTextEditorProps,
+  RichTextEditorWithRef,
+  TFileHandler,
+  type NodeViewProps,
+} from "@plane/editor";
 import { MakeOptional } from "@plane/types";
 // components
 import { EditorMentionsRoot } from "@/components/editor";
@@ -9,9 +14,11 @@ import { EditorMentionsRoot } from "@/components/editor";
 import { getEditorFileHandlers } from "@/helpers/editor.helper";
 // store hooks
 import { useMember } from "@/hooks/store";
+import { EmbedHandler } from "@/plane-web/components/editor/external-embed/embed-handler";
+import { useEditorFlagging } from "ce/hooks/use-editor-flagging";
 
 type RichTextEditorWrapperProps = MakeOptional<
-  Omit<IRichTextEditorProps, "editable" | "fileHandler" | "mentionHandler">,
+  Omit<IRichTextEditorProps, "editable" | "fileHandler" | "mentionHandler" | "embedHandler">,
   "disabledExtensions" | "flaggedExtensions"
 > & {
   anchor: string;
@@ -56,6 +63,11 @@ export const RichTextEditor = forwardRef<EditorRefApi, RichTextEditorWrapperProp
       })}
       flaggedExtensions={richTextEditorExtensions.flagged}
       {...rest}
+      embedHandler={{
+        externalEmbedComponent: {
+          widgetCallback: (props: NodeViewProps) => <EmbedHandler anchor={anchor} {...props} />,
+        },
+      }}
       containerClassName={containerClassName}
       editorClassName="min-h-[100px] max-h-[200px] border-[0.5px] border-custom-border-300 rounded-md pl-3 py-2 overflow-hidden"
       displayConfig={{ fontSize: "large-font" }}

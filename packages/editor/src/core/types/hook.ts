@@ -13,6 +13,7 @@ type TCoreHookProps = Pick<
   | "handleEditorReady"
   | "isTouchDevice"
   | "onEditorFocus"
+  | "embedHandler"
 >;
 
 export type TEditorHookProps = TCoreHookProps &
@@ -29,6 +30,7 @@ export type TEditorHookProps = TCoreHookProps &
     | "placeholder"
     | "tabIndex"
     | "value"
+    | "embedHandler"
   > & {
     editable: boolean;
     enableHistory: boolean;

@@ -35,7 +35,10 @@
 }
 /* end ai handle */
 
-.ProseMirror:not(.dragging) .ProseMirror-selectednode:not(.node-imageComponent):not(.node-image):not(.table-wrapper) {
+.ProseMirror:not(.dragging)
+  .ProseMirror-selectednode:not(.node-imageComponent):not(.node-image):not(.table-wrapper):not(
+    .node-externalEmbedComponent
+  ) {
   position: relative;
   cursor: grab;
   outline: none !important;
@@ -62,6 +65,7 @@
 
   &.node-imageComponent,
   &.node-image,
+  &.node-externalEmbedComponent,
   &.table-wrapper {
     --horizontal-offset: 0px;
 

@@ -98,6 +98,7 @@ const DocumentEditor = (props: IDocumentEditorProps) => {
       editorContainerClassName={cn(editorContainerClassName, "document-editor")}
       id={id}
       isTouchDevice={!!isTouchDevice}
+      flaggedExtensions={flaggedExtensions}
     />
   );
 };
