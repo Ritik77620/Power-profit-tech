@@ -6,8 +6,8 @@ import useSWR from "swr";
 // ui
 import { Loader } from "@plane/ui";
 // components
-import { PageHead } from "@/components/core";
-import { IssueDetailRoot } from "@/components/issues";
+import { PageHead } from "@/components/core/page-title";
+import { IssueDetailRoot } from "@/components/issues/issue-detail";
 // constants
 // hooks
 import { useIssueDetail, useProject } from "@/hooks/store";

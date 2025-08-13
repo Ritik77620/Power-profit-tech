@@ -4,7 +4,7 @@ import { observer } from "mobx-react";
 import useSWR from "swr";
 
 // components
-import { LogoSpinner } from "@/components/common";
+import { LogoSpinner } from "@/components/common/logo-spinner";
 import { OnboardingRoot } from "@/components/onboarding";
 // constants
 import { USER_WORKSPACES_LIST } from "@/constants/fetch-keys";
@@ -14,7 +14,6 @@ import { EPageTypes } from "@/helpers/authentication.helper";
 import { useUser, useWorkspace } from "@/hooks/store";
 // wrappers
 import { AuthenticationWrapper } from "@/lib/wrappers";
-import { WorkspaceContentWrapper } from "@/plane-web/components/workspace";
 // services
 import { WorkspaceService } from "@/plane-web/services";
 

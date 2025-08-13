@@ -3,8 +3,9 @@
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 // components
-import { PageHead } from "@/components/core";
-import { ArchivedIssueLayoutRoot, ArchivedIssuesHeader } from "@/components/issues";
+import { PageHead } from "@/components/core/page-title";
+import { ArchivedIssuesHeader } from "@/components/issues/archived-issues-header";
+import { ArchivedIssueLayoutRoot } from "@/components/issues/issue-layouts/roots/archived-issue-layout-root";
 // hooks
 import { useProject } from "@/hooks/store";
 

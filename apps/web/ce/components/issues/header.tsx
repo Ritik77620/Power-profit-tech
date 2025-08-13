@@ -17,9 +17,9 @@ import { useTranslation } from "@plane/i18n";
 import { EIssuesStoreType } from "@plane/types";
 import { Breadcrumbs, Button, Tooltip, Header } from "@plane/ui";
 // components
-import { CountChip } from "@/components/common";
+import { CountChip } from "@/components/common/count-chip";
 // constants
-import HeaderFilters from "@/components/issues/filters";
+import { HeaderFilters } from "@/components/issues/filters";
 // helpers
 // hooks
 import { useProject, useCommandPalette, useUserPermissions } from "@/hooks/store";

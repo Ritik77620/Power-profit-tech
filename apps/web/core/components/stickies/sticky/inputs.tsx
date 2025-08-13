@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 // plane editor
-import { EditorRefApi } from "@plane/editor";
+import type { EditorRefApi } from "@plane/editor";
 // plane types
 import { TSticky } from "@plane/types";
 // plane utils
@@ -10,7 +10,7 @@ import { cn, isCommentEmpty } from "@plane/utils";
 // hooks
 import { useWorkspace } from "@/hooks/store";
 // components
-import { StickyEditor } from "../../editor";
+import { StickyEditor } from "../../editor/sticky-editor";
 
 type TProps = {
   stickyData: Partial<TSticky> | undefined;

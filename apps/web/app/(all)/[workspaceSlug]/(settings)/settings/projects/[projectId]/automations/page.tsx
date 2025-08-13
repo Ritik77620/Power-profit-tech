@@ -9,11 +9,12 @@ import { IProject } from "@plane/types";
 // ui
 import { TOAST_TYPE, setToast } from "@plane/ui";
 // components
-import { NotAuthorizedView } from "@/components/auth-screens";
+import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view";
 import { AutoArchiveAutomation, AutoCloseAutomation } from "@/components/automation";
-import { PageHead } from "@/components/core";
+import { PageHead } from "@/components/core/page-title";
 // hooks
-import { SettingsContentWrapper, SettingsHeading } from "@/components/settings";
+import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
+import { SettingsHeading } from "@/components/settings/heading";
 import { useProject, useUserPermissions } from "@/hooks/store";
 // plane web imports
 import { CustomAutomationsRoot } from "@/plane-web/components/automations/root";

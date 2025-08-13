@@ -18,12 +18,12 @@ import {
 // constants
 import { EPageAccess, PROJECT_PAGE_TRACKER_ELEMENTS } from "@plane/constants";
 // plane editor
-import { EditorRefApi } from "@plane/editor";
+import type { EditorRefApi } from "@plane/editor";
 // plane ui
 import { ArchiveIcon, ContextMenu, CustomMenu, TContextMenuItem } from "@plane/ui";
 // components
 import { cn } from "@plane/utils";
-import { DeletePageModal } from "@/components/pages";
+import { DeletePageModal } from "@/components/pages/modals/delete-page-modal";
 // helpers
 // hooks
 import { captureClick } from "@/helpers/event-tracker.helper";
